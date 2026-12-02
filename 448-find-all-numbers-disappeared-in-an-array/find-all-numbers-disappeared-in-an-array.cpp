@@ -3,16 +3,20 @@ public:
     vector<int> findDisappearedNumbers(vector<int>& nums) {
         int n = nums.size();
         vector<int>ans;
-        set<int>s;
-        for(int num:nums)
+        //marking technique
+        for(int i = 0;i<n;i++)
         {
-            s.insert(num);
-        }
-        for(int i = 1;i<=n;i++)
-        {
-            if(s.find(i) == s.end())
+            int index = abs(nums[i]) - 1;
+            if(nums[index] > 0)
             {
-                ans.push_back(i);
+                nums[index] = -nums[index];
+            }
+        }
+        for(int i = 0;i<n;i++)
+        {
+            if(nums[i] > 0)
+            {
+                ans.push_back(i+1);
             }
         }
         return ans;
