@@ -5,15 +5,12 @@ public:
         int count = 0;
         for(int i = 0;i<=n-3;i++)
         {
-            unordered_set<char>st;
-            for(int j = i;j<i+3;j++)
-            {
-                st.insert(s[j]);
-            }
-            if(st.size() == 3)
-            {
-                count++;
-            }
+            if(s[i] != s[i+1] &&
+                s[i] != s[i+2] &&
+                s[i+1] != s[i+2])
+                {
+                    count++;
+                }
         }
         return count;
     }
